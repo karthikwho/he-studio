@@ -283,7 +283,7 @@ impl DeviceSpec {
     ///   RAM, so the big panels fit. Mode 16 only; no yc3123 image
     ///   evidences mode 24.
     /// - ry5088-lineage gen2 boards. These hand the frame to a display
-    ///   chip, but that chip's own firmware parses the layout sharkfin
+    ///   chip, but that chip's own firmware parses the layout HE Studio
     ///   already builds, and the keyboard forwards only the packet's first
     ///   twelve bytes, so the length is a u16 there too. Mode 16 only; the
     ///   gen2 dispatcher has no mode 24 opcode at all.

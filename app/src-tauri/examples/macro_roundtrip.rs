@@ -4,8 +4,8 @@
 //! the write lands and read-back reflects it faithfully, so a mismatch
 //! here means a real regression.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{
+use he_studio_lib::hid::{discover, Transport};
+use he_studio_lib::protocol::{
     cmd, macro_pages, macro_write_packet, Checksum, Macro, MacroEvent, MACRO_BYTES,
 };
 use std::thread::sleep;

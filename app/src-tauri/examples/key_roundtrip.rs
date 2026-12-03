@@ -5,8 +5,8 @@
 //! profile byte of a single-slot write is not honoured: over the receiver a
 //! write aimed at another profile lands nowhere.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{cmd, packet, Checksum};
+use he_studio_lib::hid::{discover, Transport};
+use he_studio_lib::protocol::{cmd, packet, Checksum};
 use std::thread::sleep;
 use std::time::Duration;
 

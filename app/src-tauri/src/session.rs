@@ -77,7 +77,7 @@ pub struct DeviceSettings {
     pub side_light: Option<SledParam>,
 }
 
-/// Everything sharkfin can read back from a board, as one restorable file.
+/// Everything HE Studio can read back from a board, as one restorable file.
 /// Per-key colour is absent by necessity: the firmware never reports it.
 #[derive(Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -121,7 +121,7 @@ pub fn hall_write_allowed(
 /// The message shown when it is not.
 pub fn hall_write_refusal(spec: &DeviceSpec) -> String {
     format!(
-        "sharkfin has not read {}'s firmware for its switch settings, so it will not write them",
+        "HE Studio has not read {}'s firmware for its switch settings, so it will not write them",
         spec.label()
     )
 }

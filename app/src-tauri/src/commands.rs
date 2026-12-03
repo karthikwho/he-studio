@@ -410,7 +410,7 @@ pub fn set_switch_trial(state: tauri::State<AppState>, slot: Option<u8>) -> Resu
     let open = inner.open.as_ref().ok_or("no device connected")?;
     if slot.is_some() && !open.spec.hall_reads(open.revision) {
         return Err(format!(
-            "{} has no magnetic switches sharkfin can read",
+            "{} has no magnetic switches HE Studio can read",
             open.spec.label()
         ));
     }
@@ -462,14 +462,14 @@ fn run<T>(
     let open = inner.open.as_mut().ok_or("no device connected")?;
     if require_writable && !open.spec.writes_supported() {
         return Err(format!(
-            "sharkfin doesn't know the {} command set, so it will not write to {}",
+            "HE Studio doesn't know the {} command set, so it will not write to {}",
             open.spec.family,
             open.spec.label(),
         ));
     }
     if require_writable && open.spec.unregistered && !unregistered_ok {
         return Err(
-            "This keyboard is not in sharkfin's list. Allow changes on the notice above first."
+            "This keyboard is not in HE Studio's list. Allow changes on the notice above first."
                 .into(),
         );
     }
@@ -683,7 +683,7 @@ pub fn set_key_layer(
             SwitchAccess::Write | SwitchAccess::Global
         ) {
             return Err(format!(
-                "{} has no keymap sub-layers sharkfin can write",
+                "{} has no keymap sub-layers HE Studio can write",
                 open.spec.label()
             ));
         }
@@ -780,7 +780,7 @@ pub fn set_sleep(state: tauri::State<AppState>, sleep: SleepTimes) -> Result<(),
     })
 }
 
-/// Read-modify-write so bits sharkfin doesn't model survive untouched.
+/// Read-modify-write so bits HE Studio doesn't model survive untouched.
 #[tauri::command(async)]
 pub fn set_options(state: tauri::State<AppState>, options: KbOptions) -> Result<(), String> {
     // The Lighting page toggles these, and this one costs two reports, so
@@ -1022,7 +1022,7 @@ pub fn write_screen_image(
             spec.id,
             spec.screen
                 .clone()
-                .ok_or("this board has no display sharkfin knows the size of")?,
+                .ok_or("this board has no display HE Studio knows the size of")?,
             spec.screen_draw(),
         )
     };
@@ -1039,7 +1039,7 @@ pub fn write_screen_image(
     // two are not interchangeable. screen_draw in registry.rs draws the line.
     let Some(rules) = rules else {
         return Err(
-            "sharkfin can only draw on this family of board so far. This one hands \
+            "HE Studio can only draw on this family of board so far. This one hands \
              the picture to a separate display chip, and that path is not worked out."
                 .into(),
         );
@@ -1055,7 +1055,7 @@ pub fn write_screen_image(
         "24" if rules.mode24 => (0xA9_u8, 0x29_u8),
         other => {
             return Err(format!(
-                "sharkfin cannot draw on a mode {other} display yet"
+                "HE Studio cannot draw on a mode {other} display yet"
             ))
         }
     };
@@ -1063,7 +1063,7 @@ pub fn write_screen_image(
     // not fit the bytes the firmware reads would be drawn at the wrong size
     // rather than refused. See ScreenDrawRules::max_dim.
     if screen.w > rules.max_dim || screen.h > rules.max_dim {
-        return Err("this display is larger than sharkfin can address on this board".into());
+        return Err("this display is larger than HE Studio can address on this board".into());
     }
     let data = crate::protocol::screen_pixels(&rgb, screen.w, screen.h, &screen.mode)?;
     // The frame limit is per lineage: yc500 and ry5088 images read the
@@ -1719,7 +1719,7 @@ pub fn contribution_bundle(
     with_open(&state, |t, _| {
         let mut out = String::new();
         let _ = writeln!(out, "```");
-        let _ = writeln!(out, "sharkfin {} data bundle", registry::build_id());
+        let _ = writeln!(out, "HE Studio {} data bundle", registry::build_id());
         if spec.unregistered {
             let _ = writeln!(out, "board  : {} (not in the registry)", spec.label());
             let _ = writeln!(
@@ -1790,7 +1790,7 @@ fn unregistered_bundle(state: &tauri::State<AppState>, path: String) -> Result<S
     };
     let mut out = String::new();
     let _ = writeln!(out, "```");
-    let _ = writeln!(out, "sharkfin {} data bundle", registry::build_id());
+    let _ = writeln!(out, "HE Studio {} data bundle", registry::build_id());
     let product = if d.product.is_empty() {
         "unnamed board"
     } else {

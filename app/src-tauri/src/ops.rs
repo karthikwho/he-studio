@@ -15,7 +15,7 @@ use crate::registry::{DeviceSpec, ScreenSpec};
 use crate::session::DeviceSettings;
 use crate::wire::{Wire, WireError};
 
-/// A board whose family sharkfin does not know cannot be addressed: the
+/// A board whose family HE Studio does not know cannot be addressed: the
 /// families share opcodes that mean different things.
 pub fn need(fc: Option<&'static FamilyCmds>) -> Result<&'static FamilyCmds, WireError> {
     fc.ok_or_else(|| WireError::Protocol("this board's protocol family is unknown".into()))
@@ -76,7 +76,7 @@ pub fn scaled_profiles(spec: &DeviceSpec) -> bool {
 pub fn hall_format(spec: &DeviceSpec, revision: Option<u16>) -> Result<hall::Columns, String> {
     if !spec.hall_reads(revision) {
         return Err(format!(
-            "{} has no magnetic switches sharkfin can read",
+            "{} has no magnetic switches HE Studio can read",
             spec.label()
         ));
     }
@@ -424,7 +424,7 @@ const BUNDLE_PROBES: &[(&str, u8, &[u8])] = &[
 ];
 
 /// The read sweep a bundle carries: both families' GET opcodes, so a board
-/// sharkfin does not know still says what it answers to. Read-only.
+/// HE Studio does not know still says what it answers to. Read-only.
 ///
 /// An opcode the board will not answer is written into `out` and the sweep
 /// carries on, because a partial sweep is still worth reporting. `Err` is

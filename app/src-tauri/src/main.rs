@@ -49,9 +49,9 @@ fn main() {
         .any(|a| a == "--version" || a == "-V")
     {
         attach_parent_console();
-        println!("sharkfin {}", sharkfin_lib::registry::build_id());
+        println!("HE Studio {}", he_studio_lib::registry::build_id());
         return;
     }
     disable_dmabuf_renderer();
-    sharkfin_lib::run()
+    he_studio_lib::run()
 }

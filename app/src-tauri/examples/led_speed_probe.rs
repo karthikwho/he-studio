@@ -24,9 +24,9 @@
 //! render behaviour above was judged. Storing a value and rendering it are
 //! different claims and the readback only proves the first.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{cmd, packet, Checksum, REPORT_LEN};
-use sharkfin_lib::registry;
+use he_studio_lib::hid::{discover, Transport};
+use he_studio_lib::protocol::{cmd, packet, Checksum, REPORT_LEN};
+use he_studio_lib::registry;
 use std::thread::sleep;
 use std::time::Duration;
 

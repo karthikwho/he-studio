@@ -704,7 +704,7 @@ pub fn macro_write_packet(
 }
 
 /// Keyboard option bits (reply[2]). Vendor writes `system` at bit 2 and
-/// reads it at bit 1; sharkfin never writes it. Keyboard-lock is not exposed.
+/// reads it at bit 1; HE Studio never writes it. Keyboard-lock is not exposed.
 #[derive(Clone, Copy, Debug, Default, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KbOptions {

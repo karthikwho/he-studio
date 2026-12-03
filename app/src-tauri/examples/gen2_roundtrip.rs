@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Verification tool for the gen2 protocol family (836 of the 943 registry
 //! boards). Refuses to run on anything else. Read-only by default; pass
-//! `--write` to exercise the paths sharkfin actually uses -- keymap, profile
+//! `--write` to exercise the paths HE Studio actually uses -- keymap, profile
 //! and debounce -- each restored afterwards. Paste the output into an issue.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{gen2, Checksum, GEN2_CMDS};
-use sharkfin_lib::registry;
+use he_studio_lib::hid::{discover, Transport};
+use he_studio_lib::protocol::{gen2, Checksum, GEN2_CMDS};
+use he_studio_lib::registry;
 use std::thread::sleep;
 use std::time::Duration;
 
@@ -102,7 +102,7 @@ fn main() {
     println!("\n== write phase (every value is restored) ==");
     let mut all_ok = true;
 
-    // Keymap: the path sharkfin uses most, and the one worth confirming.
+    // Keymap: the path HE Studio uses most, and the one worth confirming.
     let profile0 = profile.unwrap_or(0);
     match matrix {
         None => {
@@ -152,7 +152,7 @@ fn main() {
     if let Some(p) = profile {
         let other = if p == 0 { 1 } else { 0 };
         let set = |v: u8| {
-            let pkt = sharkfin_lib::protocol::packet(GEN2_CMDS.set_profile, &[v], Checksum::Bit7);
+            let pkt = he_studio_lib::protocol::packet(GEN2_CMDS.set_profile, &[v], Checksum::Bit7);
             t.send(&pkt).expect("profile write");
             sleep(Duration::from_millis(150));
         };
@@ -169,7 +169,7 @@ fn main() {
         let probe = if deb == 5 { 6 } else { 5 };
         // gen2 takes the value at wire byte 1, with no padding byte
         let setd = |v: u8| {
-            let pkt = sharkfin_lib::protocol::packet(GEN2_CMDS.set_debounce, &[v], Checksum::Bit7);
+            let pkt = he_studio_lib::protocol::packet(GEN2_CMDS.set_debounce, &[v], Checksum::Bit7);
             t.send(&pkt).expect("debounce write");
             sleep(Duration::from_millis(150));
         };

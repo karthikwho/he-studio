@@ -98,7 +98,7 @@ pub fn reveal_current_app(app: tauri::AppHandle) -> Result<(), String> {
             .filter(|p| p.file_name().is_some_and(|n| n == "Contents"))
             .and_then(|p| p.parent())
             .filter(|p| p.extension().is_some_and(|e| e == "app"))
-            .ok_or("This copy is running outside an app bundle. Open a built copy of sharkfin to add it to Input Monitoring.")?;
+            .ok_or("This copy is running outside an app bundle. Open a built copy of HE Studio to add it to Input Monitoring.")?;
         app.opener()
             .reveal_item_in_dir(bundle)
             .map_err(|e| e.to_string())
