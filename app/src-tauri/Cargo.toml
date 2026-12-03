@@ -1,6 +1,6 @@
 [package]
 name = "he-studio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Configurator for Hall effect keyboards"
 authors = ["karthikwho"]
 edition = "2021"

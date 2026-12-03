@@ -1,5 +1,10 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.1.1
+
+- Add six colorways: Cyberdeck, Graphene, Ember, Glacier, Terminal and Paper. Eleven themes now ship in the picker.
+- Run the whole app in monospace while Terminal is selected.
+
 ## What changed in 0.13.1
 
 - Add the Akko 5108B Plus Nordic picture, including ISO keys, calculator, mute and volume. The owner's new report confirms that 0.13.0 fixed its connection. Setup is still required before changes.
