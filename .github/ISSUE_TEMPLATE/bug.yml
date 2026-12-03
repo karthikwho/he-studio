@@ -1,5 +1,5 @@
 name: Bug
-description: Something in sharkfin is broken
+description: Something in HE Studio is broken
 title: "[bug] "
 labels: ["bug"]
 body:

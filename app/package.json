@@ -1,10 +1,10 @@
 {
-  "name": "sharkfin",
+  "name": "he-studio",
   "private": true,
-  "version": "0.13.1",
+  "version": "0.1.0",
   "license": "GPL-3.0-or-later",
-  "author": "dniminenn",
-  "repository": "https://github.com/dniminenn/sharkfin",
+  "author": "karthikwho",
+  "repository": "https://github.com/karthikwho/he-studio",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -43,5 +43,8 @@
     "typescript": "~5.8.3",
     "vite": "^7.0.4",
     "vitest": "^4.1.10"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
   }
 }

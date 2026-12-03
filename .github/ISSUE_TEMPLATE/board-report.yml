@@ -1,12 +1,12 @@
 name: Board report
-description: Tell us how sharkfin behaves on your keyboard
+description: Tell us how HE Studio behaves on your keyboard
 title: "[board] "
 labels: ["board"]
 body:
   - type: markdown
     attributes:
       value: |
-        Open sharkfin, go to the **Contribute** tab, click **Collect data
+        Open HE Studio, go to the **Contribute** tab, click **Collect data
         bundle**, then **Copy**. Paste it below. That's the whole job.
   - type: input
     id: board
@@ -23,7 +23,7 @@ body:
         - Everything I tried worked
         - Mostly works, something is off
         - Does not work
-        - sharkfin says it is not in its list
+        - HE Studio says it is not in its list
     validations:
       required: true
   - type: dropdown

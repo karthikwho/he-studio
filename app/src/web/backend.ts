@@ -526,7 +526,7 @@ function download(name: string, text: string) {
 export const exportConfig = (path: string): Promise<string> =>
   withCore(async () => {
     const json = (await core.export_config()) as string;
-    const name = path.split(/[\\/]/).pop() || "sharkfin-config.json";
+    const name = path.split(/[\\/]/).pop() || "he-studio-config.json";
     download(name, json);
     const profiles = (JSON.parse(json) as { profiles: unknown[] }).profiles.length;
     return `saved ${profiles} profiles to ${name}`;

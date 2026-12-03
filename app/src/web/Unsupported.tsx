@@ -7,9 +7,9 @@
 import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SharkfinLogo from "@/components/SharkfinLogo";
+import HEStudioLogo from "@/components/HEStudioLogo";
 
-const RELEASES = "https://github.com/dniminenn/sharkfin/releases";
+const RELEASES = "https://github.com/karthikwho/he-studio/releases";
 
 type Reason =
   | { kind: "insecure" }
@@ -34,7 +34,7 @@ function explain(r: Reason): { headline: string; detail: string } {
         headline: "This page has to be served over HTTPS",
         detail:
           "Browsers only let a page reach a USB device from a secure origin. " +
-          "Open https://app.getsharkfin.com instead.",
+          "Use the HE Studio desktop app instead.",
       };
     case "mobile":
       return {
@@ -92,9 +92,9 @@ export default function Unsupported() {
       <main className="w-full max-w-xl space-y-6">
         <div className="flex items-center gap-3">
           <span className="text-primary">
-            <SharkfinLogo size={32} />
+            <HEStudioLogo size={32} />
           </span>
-          <span className="font-mono text-xl font-bold">sharkfin</span>
+          <span className="font-mono text-xl font-bold">HE Studio</span>
         </div>
 
         <div className="space-y-3">

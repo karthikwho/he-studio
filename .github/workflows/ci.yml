@@ -168,4 +168,4 @@ jobs:
 
       - name: Binary stays on glibc 2.35
         if: runner.os == 'Linux'
-        run: python3 tools/glibc_floor.py app/src-tauri/target/release/sharkfin
+        run: python3 tools/glibc_floor.py app/src-tauri/target/release/he-studio

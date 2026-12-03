@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.karthikwho.hestudio</id>
+  <name>HE Studio</name>
+  <summary>Configurator for Hall effect keyboards</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Remap keys, set the RGB, record macros and change Hall effect switch settings on supported keyboards.</p>
+    <p>Writes need a USB cable. HE Studio never flashes firmware.</p>
+  </description>
+  <launchable type="desktop-id">he-studio.desktop</launchable>
+  <url type="homepage">https://github.com/karthikwho/he-studio</url>
+  <releases>
+    <release version="0.1.0" date="2026-12-03"/>
+  </releases>
+</component>

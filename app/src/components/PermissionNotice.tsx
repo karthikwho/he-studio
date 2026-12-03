@@ -18,7 +18,7 @@ import {
 
 // Most of these boards are ROYUAN's 3151, but 288 of the 1407 in the registry
 // ship under a different vendor ID, so matching 3151 alone locks their owners
-// out. Keep in step with `packaging/70-sharkfin.rules`.
+// out. Keep in step with `packaging/70-he-studio.rules`.
 const UDEV_RULE =
   'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3151|0461|046a|05ac|0984|0db0|145f|14a5|2ea8|3121|3299|331a|374a|379a|38a9|38ee|391d|3984|39a8|39ab|54ab", MODE="0660", TAG+="uaccess"';
 
@@ -29,7 +29,7 @@ const UDEV_RULE =
 // still runs as one command, and a visual wrap inserts no newline of its own.
 const UDEV_ONELINER = [
   `echo '${UDEV_RULE}' \\`,
-  "  | sudo tee /etc/udev/rules.d/70-sharkfin.rules >/dev/null \\",
+  "  | sudo tee /etc/udev/rules.d/70-he-studio.rules >/dev/null \\",
   "  && sudo udevadm control --reload-rules && sudo udevadm trigger",
 ].join("\n");
 
@@ -65,11 +65,11 @@ export default function PermissionNotice({ inputMonitoring, onRefresh }: {
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
       <div className="pointer-events-auto rounded-xl bg-card px-4 py-3 shadow-lg ring-1 ring-foreground/10">
         <div className="flex max-w-xl flex-col gap-2 text-sm">
-          <p className="font-medium">{t("The keyboard is there, but sharkfin can't open it.")}</p>
+          <p className="font-medium">{t("The keyboard is there, but HE Studio can't open it.")}</p>
           {inputMonitoring === "unknown" || inputMonitoring === "denied" ? (
             <>
               <p className="text-muted-foreground">
-                {t("macOS needs Input Monitoring permission to connect to this keyboard. Enable sharkfin in System Settings → Privacy & Security → Input Monitoring, then quit and reopen sharkfin.")}
+                {t("macOS needs Input Monitoring permission to connect to this keyboard. Enable HE Studio in System Settings → Privacy & Security → Input Monitoring, then quit and reopen HE Studio.")}
               </p>
               <div className="flex flex-wrap gap-2">
                 {inputMonitoring === "unknown" && (
@@ -81,11 +81,11 @@ export default function PermissionNotice({ inputMonitoring, onRefresh }: {
                   {t("Open Input Monitoring")}
                 </Button>
                 <Button size="sm" variant="outline" disabled={requesting} onClick={() => runAction(revealCurrentApp)}>
-                  {t("Show sharkfin in Finder")}
+                  {t("Show HE Studio in Finder")}
                 </Button>
               </div>
               <p className="text-muted-foreground">
-                {t("If sharkfin is missing from the list, use the + button in Input Monitoring to add the app shown in Finder.")}
+                {t("If HE Studio is missing from the list, use the + button in Input Monitoring to add the app shown in Finder.")}
               </p>
               {error && <p role="alert" className="text-destructive">{error}</p>}
             </>
@@ -118,7 +118,7 @@ export default function PermissionNotice({ inputMonitoring, onRefresh }: {
             <>
               {inputMonitoring === "granted" && (
                 <p className="text-muted-foreground">
-                  {t("Input Monitoring is enabled. If you just enabled it, quit and reopen sharkfin.")}
+                  {t("Input Monitoring is enabled. If you just enabled it, quit and reopen HE Studio.")}
                 </p>
               )}
               <p className="text-muted-foreground">

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: karthikwho
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Application
+Name=HE Studio
+GenericName=Keyboard configurator
+Comment=Remap keys, set the RGB and tune Hall effect switches
+Exec=he-studio
+Icon=he-studio
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;keymap;macro;rgb;lighting;hall;effect;
+StartupNotify=true
+StartupWMClass=he-studio

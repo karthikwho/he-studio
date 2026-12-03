@@ -35,7 +35,7 @@ import {
   type InputMonitoringStatus,
 } from "@/lib/backend";
 import ColorwayPicker from "@/components/ColorwayPicker";
-import SharkfinLogo from "@/components/SharkfinLogo";
+import HEStudioLogo from "@/components/HEStudioLogo";
 import PermissionNotice from "@/components/PermissionNotice";
 import ReadOnlyNotice from "@/components/ReadOnlyNotice";
 import UnregisteredNotice from "@/components/UnregisteredNotice";
@@ -165,10 +165,10 @@ export default function App() {
       <aside className="flex w-56 shrink-0 flex-col bg-sidebar">
         <div className="flex items-center gap-2 px-4 py-4">
           <span className="text-primary">
-            <SharkfinLogo size={26} />
+            <HEStudioLogo size={26} />
           </span>
           <span className="font-mono text-lg font-bold tracking-tighter">
-            sharkfin
+            HE Studio
           </span>
         </div>
         <Separator />

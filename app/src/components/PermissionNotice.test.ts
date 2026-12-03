@@ -23,13 +23,13 @@ it("offers Input Monitoring access when macOS has not granted it", () => {
     const denied = renderToStaticMarkup(createElement(PermissionNotice, { inputMonitoring: "denied", onRefresh }));
     expect(denied).not.toContain("Request input access");
     expect(denied).toContain("Open Input Monitoring");
-    expect(denied).toContain("Show sharkfin in Finder");
+    expect(denied).toContain("Show HE Studio in Finder");
     expect(denied).toContain("Input Monitoring");
     expect(denied).not.toContain("holding the keyboard open");
 
     const granted = renderToStaticMarkup(createElement(PermissionNotice, { inputMonitoring: "granted", onRefresh }));
     expect(granted).not.toContain("Request input access");
-    expect(granted).toContain("quit and reopen sharkfin");
+    expect(granted).toContain("quit and reopen HE Studio");
 
     vi.stubGlobal("navigator", { userAgent: "Linux" });
     const linux = renderToStaticMarkup(createElement(PermissionNotice, { inputMonitoring: null, onRefresh }));

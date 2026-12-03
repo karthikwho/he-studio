@@ -5,7 +5,7 @@ the code does. For that see `docs/PROTOCOL.md` and `CONTRIBUTING.md`.
 
 ## Who this is for
 
-sharkfin is used by people who like keyboards, not by developers. They want
+HE Studio is used by people who like keyboards, not by developers. They want
 to know whether their board is supported, how to remap a key, and whether
 it is safe. They do not care what it is written in.
 
@@ -73,5 +73,5 @@ holds only docs, `tools/` and CI config. `HANDOFF.md` is local-only and
 must never be committed.
 
 When you add a capability, search for statements that the old behaviour
-made true. Enabling something turns "sharkfin will not do X" into a lie in
+made true. Enabling something turns "HE Studio will not do X" into a lie in
 the README, the docs, the UI copy and the example tools all at once.

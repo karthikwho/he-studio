@@ -34,7 +34,7 @@ describe("display without recorded dimensions", () => {
     expect(contains(page, (p) => p.title === "Display")).toBe(true);
     expect(contains(page, (p) => p.type === "file")).toBe(false);
     expect(contains(page, (p) => p.children ===
-      "sharkfin reads this display but cannot draw on it: its size is not recorded.")).toBe(true);
+      "HE Studio reads this display but cannot draw on it: its size is not recorded.")).toBe(true);
   });
   it("does not invent a display on the Akko", () => {
     const page = DevicePage({ device: {

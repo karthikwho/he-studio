@@ -13,7 +13,7 @@ interface SaveOptions {
 }
 
 export async function save(opts?: SaveOptions): Promise<string | null> {
-  return opts?.defaultPath ?? "sharkfin-config.json";
+  return opts?.defaultPath ?? "he-studio-config.json";
 }
 
 export async function open(_opts?: unknown): Promise<string | null> {

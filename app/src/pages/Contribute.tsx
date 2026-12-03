@@ -21,7 +21,7 @@ import {
   type DiscoveredUnknown,
 } from "@/lib/backend";
 
-const REPO = "https://github.com/dniminenn/sharkfin";
+const REPO = "https://github.com/karthikwho/he-studio";
 
 // Both flows land on a template whose first field is the pasted bundle.
 function issueUrl(
@@ -136,7 +136,7 @@ export default function ContributePage({
         hint={
           <>
             {t("Reporting a bug, or telling us how your board behaves? Both work the same way: collect a bundle, copy it, paste it into an issue. The bundle is read-only and never writes to the keyboard.")}
-            {version && <span className="ml-2 font-mono text-xs">sharkfin {version}</span>}
+            {version && <span className="ml-2 font-mono text-xs">HE Studio {version}</span>}
           </>
         }
       />
@@ -153,7 +153,7 @@ export default function ContributePage({
       >
         {device?.spec.unregistered ? (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin does not know this board yet. It answers like a {family} board, so it can be used. A bundle adds it to the list.", { family: device.spec.family ?? "" })}
+            {t("HE Studio does not know this board yet. It answers like a {family} board, so it can be used. A bundle adds it to the list.", { family: device.spec.family ?? "" })}
           </p>
         ) : (
           device?.readOnly && (
@@ -164,17 +164,17 @@ export default function ContributePage({
         )}
         {!device && unknown && unknown.deviceId !== null && (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin does not know this board yet. A bundle is the first step to adding it.")}
+            {t("HE Studio does not know this board yet. A bundle is the first step to adding it.")}
           </p>
         )}
         {silent && (
           <p className="text-sm text-muted-foreground">
-            {t("This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.")}
+            {t("This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol HE Studio does not support.")}
           </p>
         )}
         {!device && !unknown && (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin only sees a keyboard that exposes a settings interface it speaks. A board can be plugged in, typing fine, and still not appear here: it may use a protocol sharkfin has no driver for. Nothing can be collected from it from this page.")}
+            {t("HE Studio only sees a keyboard that exposes a settings interface it speaks. A board can be plugged in, typing fine, and still not appear here: it may use a protocol HE Studio has no driver for. Nothing can be collected from it from this page.")}
           </p>
         )}
 
