@@ -2,7 +2,7 @@
 
 Reporting a bug or a board? You don't need any of this. Open the app's
 **Contribute** tab, collect a bundle, and paste it into an
-[issue](https://github.com/dniminenn/sharkfin/issues/new/choose).
+[issue](https://github.com/karthikwho/he-studio/issues/new/choose).
 
 Did the Keys page show a picture of your keyboard and ask whether it
 looks right? Answering it is a contribution too. Say yes, and the bundle
@@ -81,7 +81,7 @@ registry", so the report that adds a real entry is unchanged.
 ## Adding a read-only board
 
 Four boards in the registry resolve to no known command family, so
-sharkfin won't write to them. To add one you need the board in hand:
+HE Studio won't write to them. To add one you need the board in hand:
 identify its family with `cargo run --example probe` (read-only, sends
 both families' GET commands), check the replies against
 [`docs/PROTOCOL.md`](docs/PROTOCOL.md), then confirm writes with the
@@ -140,7 +140,7 @@ The script:
   dependency lists in the minified dist chunks. The base chunks are matched
   by content, not filename: yc500 declares `FEA_CMD_SET_KEYMATRIX = 9`,
   gen2 declares `10`. Hashes change between builds. (Family determines
-  whether sharkfin will write to a board.)
+  whether HE Studio will write to a board.)
 - Merges `app/src-tauri/data/devices.extra.json`: boards the vendor has
   removed from its catalogue, boards it never listed, and corrections to
   boards it describes wrongly. A correction is marked `_override` and

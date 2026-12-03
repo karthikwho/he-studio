@@ -114,7 +114,7 @@ right label. Worked out from the board's own firmware and a GamaKay
 TK75HE-V2 owner's capture in issue #67.
 
 **Travel values read right on boards with firmware 5.00 and later.** Those
-boards count travel in half-hundredths of a millimetre; sharkfin took every
+boards count travel in half-hundredths of a millimetre; HE Studio took every
 board as hundredths, so the Switches tab showed double the real travel and
 wrote half of what was set. The scale now follows the board's firmware
 version, as the vendor's software does.
@@ -192,7 +192,7 @@ picture, four profiles and edge light.
 ## What changed in 0.8.4
 
 **Remapping works on the Akko PC75B Plus+.** Its firmware ignores the
-command sharkfin used to change one key, so a remap was accepted and then
+command HE Studio used to change one key, so a remap was accepted and then
 dropped. The app now rewrites the whole keymap on this board, the way the
 vendor's own software does. Its siblings on the same firmware are marked
 to do the same once Setup has confirmed their command set.
@@ -208,7 +208,7 @@ simply ended, with nothing in it to show it was incomplete. It now stops
 and says the board needs replugging.
 
 **The Contribute tab explains an empty list.** A keyboard can be plugged
-in and typing and still not appear there, because sharkfin only sees a
+in and typing and still not appear there, because HE Studio only sees a
 board that exposes a settings interface it speaks. The page says so now
 instead of showing nothing.
 
@@ -245,14 +245,14 @@ screen, Set clock writes this computer's time. Cable only.
 **ANSI boards no longer get an ISO picture.** The firmware on many boards
 maps the two ISO-only keys whether or not they are fitted, and an Attack
 Shark K86 from issue #51 maps both plus the US backslash on an ANSI shell.
-sharkfin took the pair as proof of ISO and drew a key beside left Shift
+HE Studio took the pair as proof of ISO and drew a key beside left Shift
 that was not there. The ISO picture is now offered only after you say no
 to the plain one, and Setup has a "My keyboard has no such key" button
 for the two keys it adds.
 
 ## What changed in 0.8.0
 
-**Setup.** A keyboard sharkfin does not know can now be set up by its
+**Setup.** A keyboard HE Studio does not know can now be set up by its
 owner. Setup shows the picture and asks if it is yours, allows changes,
 has you press a few keys, turns the backlight red and asks what you see,
 switches profile and back, remaps one key you choose, and on a board with
@@ -275,7 +275,7 @@ now.
 
 **The rainbow toggle is right on 106 more boards.** The vendor's driver
 carries, for each board, which way its firmware reads the colour flag. Where
-a board's firmware is not published, sharkfin now takes the answer from
+a board's firmware is not published, HE Studio now takes the answer from
 there instead of assuming. The MonsGeek FUN60 PRO from issue #49 is one of
 them: picking a colour gave a rainbow and asking for the rainbow gave one
 colour.
@@ -388,11 +388,12 @@ slower than the vendor app at the same slider position and could not reach
 their fastest. Read out of the X65HE image: the speed byte is a frame
 divider that starts at 0 there, at 1 on yc500.
 
-You can also use sharkfin without installing anything, at
-[app.getsharkfin.com](https://app.getsharkfin.com/), in Chrome,
-Edge or another Chromium browser. Same app, same keyboard.
+You can also use HE Studio without installing anything. Each release attaches
+a browser build as `he-studio-web-VERSION.tar.gz`. Serve the unpacked files
+from any static host and open them in Chrome, Edge or another Chromium
+browser. Same app, same keyboard.
 
-Use a USB cable. Over the 2.4 GHz receiver sharkfin reads whatever the
+Use a USB cable. Over the 2.4 GHz receiver HE Studio reads whatever the
 receiver relays: some carry the settings channel, some carry nothing, and
 the same model ships with both. Writes need the cable. Bluetooth has no
 settings channel.
@@ -404,13 +405,12 @@ paste this and replug it:
 
 ```sh
 echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3151|0461|046a|05ac|0984|0db0|145f|14a5|2ea8|3121|3299|331a|374a|379a|38a9|38ee|391d|3984|39a8|39ab|54ab", MODE="0660", TAG+="uaccess"' \
-  | sudo tee /etc/udev/rules.d/70-sharkfin.rules >/dev/null \
+  | sudo tee /etc/udev/rules.d/70-he-studio.rules >/dev/null \
   && sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-To check a download: `gh attestation verify FILE --repo dniminenn/sharkfin`.
+To check a download: `gh attestation verify FILE --repo karthikwho/he-studio`.
 SHA256SUMS lists every file.
 
 Not sure if your board is supported? See
-[docs/BOARDS.md](https://github.com/dniminenn/sharkfin/blob/master/docs/BOARDS.md)
-or [getsharkfin.com/boards](https://getsharkfin.com/boards/).
+[docs/BOARDS.md](https://github.com/karthikwho/he-studio/blob/master/docs/BOARDS.md).
