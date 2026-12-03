@@ -15,12 +15,13 @@ export default function ColorwayPicker() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex items-center justify-center gap-2 py-2">
+      <div className="mx-auto flex w-40 flex-wrap justify-center gap-2 py-2">
         {COLORWAYS.map((cw) => (
           <Tooltip key={cw.id}>
             <TooltipTrigger asChild>
               <button
                 aria-label={cw.label}
+                aria-pressed={active === cw.id}
                 onClick={() => {
                   applyColorway(cw.id);
                   setActive(cw.id);
